@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="087ab5d083cb03907a759defeeaad34a" label="Support Team" max_length="40" name="x_2061288_servic_0_support_team" text_index="true" type="collection">
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element default="true" label="Active" max_length="255" name="active" type="boolean"/>
+    </element>
+</database>

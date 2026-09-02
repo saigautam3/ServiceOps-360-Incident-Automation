@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="u_routing" label="Routing" language="en" table="var__m_sys_decision_multi_result_element_983e0118834703907a759defeeaad371">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>u_routing</element>
+            <help/>
+            <hint/>
+            <label>Routing</label>
+            <language>en</language>
+            <name>var__m_sys_decision_multi_result_element_983e0118834703907a759defeeaad371</name>
+            <plural>Routing</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-27 17:57:32</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Routing</sys_name>
+            <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+            <sys_update_name>sys_documentation_var__m_sys_decision_multi_result_element_983e0118834703907a759defeeaad371_u_routing_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-27 17:57:32</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

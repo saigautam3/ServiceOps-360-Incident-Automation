@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_decision_multi_result">
+    <sys_decision_multi_result action="INSERT_OR_UPDATE">
+        <decision_table display_value="Priority Based Routing">983e0118834703907a759defeeaad371</decision_table>
+        <label>Routing: Low Priority Team</label>
+        <result_elements/>
+        <sys_class_name>sys_decision_multi_result</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-27 20:11:32</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>7b6e39d883cb03907a759defeeaad38e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Routing: Low Priority Team</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+        <sys_update_name>sys_decision_multi_result_7b6e39d883cb03907a759defeeaad38e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-27 20:11:32</sys_updated_on>
+    </sys_decision_multi_result>
+    <sys_variable_value action="delete_multiple" query="document_key=7b6e39d883cb03907a759defeeaad38e"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_decision_multi_result</document>
+        <document_key>7b6e39d883cb03907a759defeeaad38e</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-27 20:11:32</sys_created_on>
+        <sys_id>f76e39d883cb03907a759defeeaad39b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-27 20:11:32</sys_updated_on>
+        <value>9adcb1d483cb03907a759defeeaad314</value>
+        <variable display_value="Routing">b4cf5d58838703907a759defeeaad31b</variable>
+    </sys_variable_value>
+</record_update>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_search_profile_ais_dictionary_m2m">
+    <ais_search_profile_ais_dictionary_m2m action="INSERT_OR_UPDATE">
+        <dictionary display_value="x_2061288_servic_0_serviceops_360_search_profile_default_spell_check_dictionary">d051c89183cbc7907a759defeeaad36b</dictionary>
+        <dictionary_reference_qualifier/>
+        <marked_for_deletion>false</marked_for_deletion>
+        <profile display_value="serviceops-360 Search Profile">f841049194cbc79093330a6f3ff485b3</profile>
+        <sys_class_name>ais_search_profile_ais_dictionary_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-30 13:38:49</sys_created_on>
+        <sys_id>1451c89183cbc7907a759defeeaad371</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2061288_servic_0_serviceops_360_search_profile_default_spell_check_dictionary.serviceops-360 Search Profile</sys_name>
+        <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+        <sys_update_name>ais_search_profile_ais_dictionary_m2m_1451c89183cbc7907a759defeeaad371</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-30 13:38:49</sys_updated_on>
+    </ais_search_profile_ais_dictionary_m2m>
+</record_update>

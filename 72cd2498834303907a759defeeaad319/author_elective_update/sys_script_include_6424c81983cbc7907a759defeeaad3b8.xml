@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2061288_servic_0.ServiceOpsDashboardAPI</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>ServiceOpsDashboardAPI</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ServiceOpsDashboardAPI = Class.create();
+
+ServiceOpsDashboardAPI.prototype = Object.extendsObject(
+    global.AbstractAjaxProcessor,
+    {
+
+        getDashboardData: function() {
+
+            var result = {
+                success: false,
+                message: '',
+                user: gs.getUserDisplayName(),
+                userId: gs.getUserID(),
+
+                open: 0,
+                critical: 0,
+                inProgress: 0,
+                onHold: 0,
+                resolved: 0,
+
+                activeSLA: 0,
+                breachedSLA: 0,
+
+                recent: []
+            };
+
+            try {
+
+                var userId = gs.getUserID();
+
+                var tableName =
+                    'x_2061288_servic_0_serviceops_incident';
+
+                /*
+                 * ==========================================
+                 * VERIFY TABLE
+                 * ==========================================
+                 */
+
+                var incident =
+                    new GlideRecord(tableName);
+
+                if (!incident.isValid()) {
+
+                    result.message =
+                        'Table is invalid: ' +
+                        tableName;
+
+                    return JSON.stringify(result);
+                }
+
+
+                /*
+                 * ==========================================
+                 * CUSTOMER INCIDENTS
+                 * ==========================================
+                 */
+
+                incident.addQuery(
+                    'caller',
+                    userId
+                );
+
+                incident.query();
+
+
+                while (incident.next()) {
+
+                    var state =
+                        (
+                            incident.getDisplayValue('state') ||
+                            ''
+                        ).toLowerCase();
+
+                    var priority =
+                        (
+                            incident.getDisplayValue('priority') ||
+                            ''
+                        ).toLowerCase();
+
+
+                    /*
+                     * OPEN
+                     */
+
+                    if (
+                        state.indexOf('resolved') === -1 &&
+                        state.indexOf('closed') === -1 &&
+                        state.indexOf('cancel') === -1
+                    ) {
+
+                        result.open++;
+
+                    }
+
+
+                    /*
+                     * CRITICAL
+                     */
+
+                    if (
+                        priority.indexOf('critical') !== -1 ||
+                        priority.indexOf('p1') !== -1
+                    ) {
+
+                        result.critical++;
+
+                    }
+
+
+                    /*
+                     * IN PROGRESS
+                     */
+
+                    if (
+                        state.indexOf('progress') !== -1
+                    ) {
+
+                        result.inProgress++;
+
+                    }
+
+
+                    /*
+                     * ON HOLD
+                     */
+
+                    if (
+                        state.indexOf('hold') !== -1
+                    ) {
+
+                        result.onHold++;
+
+                    }
+
+
+                    /*
+                     * RESOLVED
+                     */
+
+                    if (
+                        state.indexOf('resolved') !== -1
+                    ) {
+
+                        result.resolved++;
+
+                    }
+
+                }
+
+
+                /*
+                 * ==========================================
+                 * RECENT INCIDENTS
+                 * ==========================================
+                 */
+
+                var recent =
+                    new GlideRecord(tableName);
+
+                recent.addQuery(
+                    'caller',
+                    userId
+                );
+
+                recent.orderByDesc(
+                    'sys_created_on'
+                );
+
+                recent.setLimit(5);
+
+                recent.query();
+
+
+                while (recent.next()) {
+
+                    result.recent.push({
+
+                        sys_id:
+                            recent.getUniqueValue(),
+
+                        number:
+                            recent.getDisplayValue(
+                                'number'
+                            ),
+
+                        description:
+                            recent.getDisplayValue(
+                                'short_description'
+                            ),
+
+                        priority:
+                            recent.getDisplayValue(
+                                'priority'
+                            ),
+
+                        state:
+                            recent.getDisplayValue(
+                                'state'
+                            )
+
+                    });
+
+                }
+
+
+                /*
+                 * ==========================================
+                 * CUSTOMER SLAs
+                 * ==========================================
+                 */
+
+                var sla =
+                    new GlideRecord('task_sla');
+
+
+                if (sla.isValid()) {
+
+                    sla.addQuery(
+                        'task.caller',
+                        userId
+                    );
+
+                    sla.addActiveQuery();
+
+                    sla.query();
+
+
+                    while (sla.next()) {
+
+                        result.activeSLA++;
+
+
+                        var stage =
+                            (
+                                sla.getDisplayValue(
+                                    'stage'
+                                ) || ''
+                            ).toLowerCase();
+
+
+                        var breached =
+                            String(
+                                sla.getValue(
+                                    'has_breached'
+                                ) || ''
+                            );
+
+
+                        if (
+                            stage.indexOf('breach') !== -1 ||
+                            breached === 'true' ||
+                            breached === '1'
+                        ) {
+
+                            result.breachedSLA++;
+
+                        }
+
+                    }
+
+                }
+
+
+                /*
+                 * ==========================================
+                 * SUCCESS
+                 * ==========================================
+                 */
+
+                result.success = true;
+
+                result.message =
+                    'Live customer data loaded successfully.';
+
+
+            } catch (e) {
+
+                result.success = false;
+
+                result.message =
+                    'ERROR: ' +
+                    e.message;
+
+            }
+
+
+            return JSON.stringify(result);
+        },
+
+
+        type:
+            'ServiceOpsDashboardAPI'
+
+    }
+);]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-30 13:55:08</sys_created_on>
+        <sys_id>6424c81983cbc7907a759defeeaad3b8</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>ServiceOpsDashboardAPI</sys_name>
+        <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+        <sys_update_name>sys_script_include_6424c81983cbc7907a759defeeaad3b8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-30 15:58:55</sys_updated_on>
+    </sys_script_include>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</application>
+        <file_path/>
+        <instance_id>7d2acf8b3b688750986d048aa4e45a63</instance_id>
+        <instance_name>dev397828</instance_name>
+        <name>sys_script_include_6424c81983cbc7907a759defeeaad3b8</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_2061288_servic_0.ServiceOpsDashboardAPI&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;ServiceOpsDashboardAPI&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var ServiceOpsDashboardAPI = Class.create();
+
+ServiceOpsDashboardAPI.prototype = Object.extendsObject(
+    global.AbstractAjaxProcessor,
+    {
+
+        getDashboardData: function() {
+
+            var result = {
+                success: false,
+                message: '',
+                user: gs.getUserDisplayName(),
+                userId: gs.getUserID(),
+
+                open: 0,
+                critical: 0,
+                inProgress: 0,
+                onHold: 0,
+                resolved: 0,
+
+                activeSLA: 0,
+                breachedSLA: 0,
+
+                recent: []
+            };
+
+            try {
+
+                var userId = gs.getUserID();
+
+                var tableName =
+                    'x_2061288_servic_0_serviceops_incident';
+
+                /*
+                 * ==========================================
+                 * VERIFY TABLE
+                 * ==========================================
+                 */
+
+                var incident =
+                    new GlideRecord(tableName);
+
+                if (!incident.isValid()) {
+
+                    result.message =
+                        'Table is invalid: ' +
+                        tableName;
+
+                    return JSON.stringify(result);
+                }
+
+
+                /*
+                 * ==========================================
+                 * CUSTOMER INCIDENTS
+                 * ==========================================
+                 */
+
+                incident.addQuery(
+                    'caller',
+                    userId
+                );
+
+                incident.query();
+
+
+                while (incident.next()) {
+
+                    var state =
+                        (
+                            incident.getDisplayValue('state') ||
+                            ''
+                        ).toLowerCase();
+
+                    var priority =
+                        (
+                            incident.getDisplayValue('priority') ||
+                            ''
+                        ).toLowerCase();
+
+
+                    /*
+                     * OPEN
+                     */
+
+                    if (
+                        state.indexOf('resolved') === -1 &amp;&amp;
+                        state.indexOf('closed') === -1 &amp;&amp;
+                        state.indexOf('cancel') === -1
+                    ) {
+
+                        result.open++;
+
+                    }
+
+
+                    /*
+                     * CRITICAL
+                     */
+
+                    if (
+                        priority.indexOf('critical') !== -1 ||
+                        priority.indexOf('p1') !== -1
+                    ) {
+
+                        result.critical++;
+
+                    }
+
+
+                    /*
+                     * IN PROGRESS
+                     */
+
+                    if (
+                        state.indexOf('progress') !== -1
+                    ) {
+
+                        result.inProgress++;
+
+                    }
+
+
+                    /*
+                     * ON HOLD
+                     */
+
+                    if (
+                        state.indexOf('hold') !== -1
+                    ) {
+
+                        result.onHold++;
+
+                    }
+
+
+                    /*
+                     * RESOLVED
+                     */
+
+                    if (
+                        state.indexOf('resolved') !== -1
+                    ) {
+
+                        result.resolved++;
+
+                    }
+
+                }
+
+
+                /*
+                 * ==========================================
+                 * RECENT INCIDENTS
+                 * ==========================================
+                 */
+
+                var recent =
+                    new GlideRecord(tableName);
+
+                recent.addQuery(
+                    'caller',
+                    userId
+                );
+
+                recent.orderByDesc(
+                    'sys_created_on'
+                );
+
+                recent.setLimit(5);
+
+                recent.query();
+
+
+                while (recent.next()) {
+
+                    result.recent.push({
+
+                        sys_id:
+                            recent.getUniqueValue(),
+
+                        number:
+                            recent.getDisplayValue(
+                                'number'
+                            ),
+
+                        description:
+                            recent.getDisplayValue(
+                                'short_description'
+                            ),
+
+                        priority:
+                            recent.getDisplayValue(
+                                'priority'
+                            ),
+
+                        state:
+                            recent.getDisplayValue(
+                                'state'
+                            )
+
+                    });
+
+                }
+
+
+                /*
+                 * ==========================================
+                 * CUSTOMER SLAs
+                 * ==========================================
+                 */
+
+                var sla =
+                    new GlideRecord('task_sla');
+
+
+                if (sla.isValid()) {
+
+                    sla.addQuery(
+                        'task.caller',
+                        userId
+                    );
+
+                    sla.addActiveQuery();
+
+                    sla.query();
+
+
+                    while (sla.next()) {
+
+                        result.activeSLA++;
+
+
+                        var stage =
+                            (
+                                sla.getDisplayValue(
+                                    'stage'
+                                ) || ''
+                            ).toLowerCase();
+
+
+                        var breached =
+                            String(
+                                sla.getValue(
+                                    'has_breached'
+                                ) || ''
+                            );
+
+
+                        if (
+                            stage.indexOf('breach') !== -1 ||
+                            breached === 'true' ||
+                            breached === '1'
+                        ) {
+
+                            result.breachedSLA++;
+
+                        }
+
+                    }
+
+                }
+
+
+                /*
+                 * ==========================================
+                 * SUCCESS
+                 * ==========================================
+                 */
+
+                result.success = true;
+
+                result.message =
+                    'Live customer data loaded successfully.';
+
+
+            } catch (e) {
+
+                result.success = false;
+
+                result.message =
+                    'ERROR: ' +
+                    e.message;
+
+            }
+
+
+            return JSON.stringify(result);
+        },
+
+
+        type:
+            'ServiceOpsDashboardAPI'
+
+    }
+);]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-08-30 13:55:08&lt;/sys_created_on&gt;&lt;sys_id&gt;6424c81983cbc7907a759defeeaad3b8&lt;/sys_id&gt;&lt;sys_mod_count&gt;20&lt;/sys_mod_count&gt;&lt;sys_name&gt;ServiceOpsDashboardAPI&lt;/sys_name&gt;&lt;sys_package display_value="ServiceOps 360" source="x_2061288_servic_0"&gt;72cd2498834303907a759defeeaad319&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="ServiceOps 360"&gt;72cd2498834303907a759defeeaad319&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_6424c81983cbc7907a759defeeaad3b8&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-08-30 15:58:55&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>29099408</payload_hash>
+        <record_name>ServiceOpsDashboardAPI</record_name>
+        <reverted_from/>
+        <source>32cd2498834303907a759defeeaad322</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-30 15:58:55</sys_created_on>
+        <sys_id>a46124d183cfc7907a759defeeaad3d3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a0536531490000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-30 15:58:55</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>646124d179cfc7905bd7e52e040c46d2</update_guid>
+        <update_guid_history>646124d179cfc7905bd7e52e040c46d2:29099408,1b40a41179cfc790a5088d72cbddf885:1220119643,2f5ed85d858fc7901d4ea6895e7b6922:-1936931740,2f8d541dbb8fc790d31ca8651b7a6093:1266909468,9ee99011898fc79067af4e9450f90c40:-572599365,5248d051308fc790f6504e2bcc905a01:-823802653,cc671899b94fc79063946eaf216c62b9:1198683007,50d5541d214fc790ad2e6e1af01284ce:-1528471190,dcb45099364fc790c4473f1454de748f:1841940449,fca310199d4fc790f4468784c162ac79:-1883052770,25829455d64fc790bea671733f077daa:1066054899,a271d4517c4fc790bc5aa9ec95d3d480:850659990,51d09491914fc7903c50a71fb4fd9008:761187702,1aff0c110f4fc7901dee90892e217297:9225293,023f04dd220fc7901e87d2620940d3c0:344247709,978e08d9510fc790e652af1ffe8be2a0:-1913265002,1fcb8019380fc7903852e6ca9f927750:699782013,74e84091ad0fc790483b313639563c87:1481801013,d7984851490fc7904ab1277025189acf:-1250721092,1ae7c011210fc79074d5ab3cb31672b7:-1462060350,2b050899fecbc7905964835e293aa84d:-1250721092</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-30 16:01:57</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>0b56bf46fffc4a0e814cdfc47c2734e4</sys_id>
+        <sys_metadata>6424c81983cbc7907a759defeeaad3b8</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ServiceOpsDashboardAPI</sys_name>
+        <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+        <sys_parent/>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+        <sys_scope_delete display_value="">4fdc31a62b0d428b8382ce3b5df3e589</sys_scope_delete>
+        <sys_update_name>sys_script_include_6424c81983cbc7907a759defeeaad3b8</sys_update_name>
+        <sys_update_version display_value="sys_script_include_6424c81983cbc7907a759defeeaad3b8">a46124d183cfc7907a759defeeaad3d3</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-30 16:01:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

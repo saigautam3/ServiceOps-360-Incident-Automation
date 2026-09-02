@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route">
+    <sys_ux_app_route action="INSERT_OR_UPDATE">
+        <app_config display_value="ServiceOps 360 App Config">3c4104917bcbc79065a4e3b120043db2</app_config>
+        <description/>
+        <extension_point/>
+        <fields>table,sysId</fields>
+        <icon/>
+        <interoperable>false</interoperable>
+        <name>KB</name>
+        <optional_parameters/>
+        <order>0</order>
+        <parent_macroponent display_value="Workspace App Shell">c276387cc331101080d6d3658940ddd2</parent_macroponent>
+        <parent_macroponent_composition_element_id/>
+        <route_type>kb_view</route_type>
+        <screen_type display_value="KB">3c410491c7cbc79074e6261853ef1fa2</screen_type>
+        <sys_class_name>sys_ux_app_route</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-30 13:38:36</sys_created_on>
+        <sys_id>3841049163cbc7901d79b3081266a7a3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>KB</sys_name>
+        <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+        <sys_update_name>sys_ux_app_route_3841049163cbc7901d79b3081266a7a3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-30 13:38:36</sys_updated_on>
+    </sys_ux_app_route>
+    <sys_translated_text action="delete_multiple" query="documentkey=3841049163cbc7901d79b3081266a7a3"/>
+</record_update>

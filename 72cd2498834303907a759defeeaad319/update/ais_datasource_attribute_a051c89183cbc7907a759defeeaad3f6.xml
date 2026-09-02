@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_datasource_attribute">
+    <ais_datasource_attribute action="INSERT_OR_UPDATE">
+        <attribute display_value="index_attachments">2dd8f14753320010ffaaddeeff7b1293</attribute>
+        <datasource display_value="Support Team Table">2451c89183cbc7907a759defeeaad3f5</datasource>
+        <source>x_2061288_servic_0_support_team</source>
+        <sys_class_name>ais_datasource_attribute</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-08-30 13:38:50</sys_created_on>
+        <sys_id>a051c89183cbc7907a759defeeaad3f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="ServiceOps 360" source="x_2061288_servic_0">72cd2498834303907a759defeeaad319</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="ServiceOps 360">72cd2498834303907a759defeeaad319</sys_scope>
+        <sys_update_name>ais_datasource_attribute_a051c89183cbc7907a759defeeaad3f6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-08-30 13:38:50</sys_updated_on>
+        <value>false</value>
+    </ais_datasource_attribute>
+</record_update>
