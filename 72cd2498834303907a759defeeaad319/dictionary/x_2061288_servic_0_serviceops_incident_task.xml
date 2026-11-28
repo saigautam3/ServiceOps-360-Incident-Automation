@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3b087d01838b87907a759defeeaad310" extends="task" label="ServiceOps Incident Task" max_length="40" name="x_2061288_servic_0_serviceops_incident_task" text_index="true" type="collection">
-        <element label="Caller" max_length="32" name="caller" reference="sys_user" type="reference"/>
-    </element>
-</database>
