@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="ServiceOps 360 — ServiceNow ITSM incident management and workflow automation project.">
+    <title>ServiceOps 360 | ServiceNow ITSM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f7f6;
+            --panel: #ffffff;
+            --panel2: #eef3f1;
+            --line: #dce5e1;
+            --text: #183238;
+            --muted: #61747a;
+            --soft: #819096;
+            --gold: #b77918;
+            --gold2: #98600c;
+            --green: #398564;
+            --max: 1140px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 82% 0, rgba(183, 121, 24, .09), transparent 34rem), var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            width: min(var(--max), calc(100% - 48px));
+            margin: auto
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: -.03em
+        }
+
+        .brand-mark {
+            width: 29px;
+            height: 29px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #b7791899;
+            color: var(--gold);
+            font: 13px "DM Mono"
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--gold2)
+        }
+
+        .nav-tag,
+        .eyebrow,
+        .kicker,
+        .mono {
+            font: 10px "DM Mono", monospace;
+            letter-spacing: .15em;
+            color: var(--gold);
+            text-transform: uppercase
+        }
+
+        .hero {
+            padding: 88px 0 76px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 245px;
+            gap: 55px;
+            align-items: center
+        }
+
+        .hero h1 {
+            margin: 18px 0 14px;
+            font: 700 clamp(50px, 8vw, 86px)/1.02 "Playfair Display", serif;
+            letter-spacing: -.05em
+        }
+
+        .hero h1 span {
+            color: var(--gold)
+        }
+
+        .subtitle {
+            font-size: clamp(17px, 2vw, 21px);
+            color: #40565c;
+            margin: 0
+        }
+
+        .intro {
+            max-width: 700px;
+            color: var(--muted);
+            font-size: 14px;
+            margin: 23px 0 0
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 27px
+        }
+
+        .chip {
+            padding: 6px 10px;
+            border: 1px solid #d6dfdb;
+            border-radius: 3px;
+            color: #52666b;
+            font: 10px "DM Mono";
+            letter-spacing: .05em
+        }
+
+        .stamp {
+            min-height: 225px;
+            padding: 21px;
+            border: 1px solid #e5d6b9;
+            background: linear-gradient(145deg, #fff8e9, #ffffff);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .stamp-top {
+            display: flex;
+            justify-content: space-between;
+            color: var(--soft);
+            font: 10px "DM Mono"
+        }
+
+        .stamp-num {
+            font: 700 76px/.95 "Playfair Display";
+            color: var(--gold);
+            letter-spacing: -.08em
+        }
+
+        .stamp-rule {
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent)
+        }
+
+        .stamp-caption {
+            font: 10px "DM Mono";
+            letter-spacing: .1em;
+            color: #65777c;
+            text-transform: uppercase
+        }
+
+        section {
+            padding: 74px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px;
+            margin-bottom: 30px
+        }
+
+        .kicker {
+            color: var(--gold)
+        }
+
+        h2 {
+            font: 600 clamp(30px, 4vw, 43px)/1.15 "Playfair Display", serif;
+            letter-spacing: -.035em;
+            margin: 9px 0 0
+        }
+
+        .section-desc {
+            max-width: 430px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line)
+        }
+
+        .overview article {
+            min-height: 165px;
+            box-shadow: 0 5px 18px rgba(24, 50, 56, .025);
+            padding: 22px;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: #ffffff
+        }
+
+        .num {
+            font: 11px "DM Mono";
+            color: var(--gold)
+        }
+
+        .overview h3 {
+            font-size: 15px;
+            margin: 16px 0 6px
+        }
+
+        .overview p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .arch {
+            padding: 28px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            box-shadow: 0 12px 30px rgba(24, 50, 56, .045)
+        }
+
+        .arch-flow {
+            display: grid;
+            grid-template-columns: 1fr 30px 1fr 30px 1fr;
+            align-items: center;
+            gap: 9px
+        }
+
+        .node {
+            min-height: 90px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #e4d8c5;
+            background: #fffaf0
+        }
+
+        .node b {
+            font-size: 13px
+        }
+
+        .node small {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .arrow {
+            text-align: center;
+            color: var(--gold);
+            font-size: 21px
+        }
+
+        .branches {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
+            margin-top: 13px
+        }
+
+        .branch {
+            padding: 16px;
+            border: 1px solid var(--line);
+            background: #f9fbfa
+        }
+
+        .branch b {
+            font-size: 12px
+        }
+
+        .branch p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 5px 0 0
+        }
+
+        .note {
+            font-size: 10px;
+            color: var(--soft);
+            margin: 16px 0 0
+        }
+
+        .modules {
+            border-top: 1px solid var(--line)
+        }
+
+        .module {
+            display: grid;
+            grid-template-columns: 55px 1fr minmax(205px, .62fr);
+            gap: 22px;
+            padding: 26px 4px;
+            border-bottom: 1px solid var(--line);
+            transition: background .2s, padding .2s
+        }
+
+        .module:hover {
+            background: #f1f5f3;
+            padding-left: 13px;
+            padding-right: 13px
+        }
+
+        .module-no {
+            font: 12px "DM Mono";
+            color: var(--gold)
+        }
+
+        .module h3 {
+            font: 600 21px "Playfair Display";
+            margin: 0 0 7px
+        }
+
+        .module p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+            max-width: 620px
+        }
+
+        .module-points {
+            align-self: center;
+            font-size: 11px;
+            color: #52666b
+        }
+
+        .module-points span {
+            display: block;
+            margin: 4px 0
+        }
+
+        .module-points span:before {
+            content: "— ";
+            color: var(--gold)
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .step {
+            position: relative;
+            min-height: 175px;
+            padding: 19px;
+            border: 1px solid var(--line);
+            background: var(--panel)
+        }
+
+        .step-no {
+            font: 11px "DM Mono";
+            color: var(--gold)
+        }
+
+        .step h3 {
+            font-size: 14px;
+            margin: 22px 0 7px
+        }
+
+        .step p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .step:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -11px;
+            top: 48%;
+            z-index: 2;
+            width: 20px;
+            text-align: center;
+            color: var(--gold);
+            background: var(--bg)
+        }
+
+        .security {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .security-card {
+            padding: 24px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            box-shadow: 0 8px 22px rgba(24, 50, 56, .035)
+        }
+
+        .security-card h3 {
+            font: 600 20px "Playfair Display";
+            margin: 8px 0
+        }
+
+        .security-card p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .roles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 16px
+        }
+
+        .role {
+            padding: 6px 8px;
+            border: 1px solid #e5d6b9;
+            color: #865a16;
+            background: #fffaf0;
+            font: 10px "DM Mono"
+        }
+
+        .acl {
+            display: grid;
+            gap: 8px;
+            margin-top: 15px
+        }
+
+        .acl div {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #43575c;
+            font-size: 11px
+        }
+
+        .acl span:last-child {
+            color: var(--gold2);
+            font: 10px "DM Mono"
+        }
+
+        .stack {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px
+        }
+
+        .tech {
+            padding: 15px;
+            border: 1px solid var(--line);
+            background: #ffffff
+        }
+
+        .tech b {
+            font-size: 12px
+        }
+
+        .tech span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px
+        }
+
+        .takeaway {
+            display: grid;
+            grid-template-columns: 1fr .75fr;
+            gap: 35px;
+            padding: 35px;
+            border: 1px solid #5a4528;
+            background: linear-gradient(120deg, #fff6e5, #ffffff)
+        }
+
+        .takeaway p {
+            font-size: 12px;
+            color: var(--muted);
+            max-width: 650px
+        }
+
+        .takeaway-aside {
+            border-left: 1px solid #e5d6b9;
+            padding-left: 25px
+        }
+
+        .takeaway-aside b {
+            font: 11px "DM Mono";
+            color: var(--gold2);
+            letter-spacing: .1em
+        }
+
+        .takeaway-aside span {
+            display: block;
+            font-size: 11px;
+            color: #52666b;
+            margin-top: 7px
+        }
+
+        footer {
+            padding: 25px 0 35px
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--soft);
+            font: 10px "DM Mono";
+            letter-spacing: .04em
+        }
+
+        .footer b {
+            color: var(--gold);
+            font-weight: 500
+        }
+
+        @media(max-width:850px) {
+            .hero-grid {
+                grid-template-columns: 1fr 180px;
+                gap: 25px
+            }
+
+            .module {
+                grid-template-columns: 40px 1fr
+            }
+
+            .module-points {
+                grid-column: 2
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .step:nth-child(2):after {
+                display: none
+            }
+
+            .stack {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:620px) {
+            .wrap {
+                width: calc(100% - 32px)
+            }
+
+            .nav {
+                min-height: 60px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .nav-tag {
+                font-size: 8px
+            }
+
+            .hero {
+                padding: 60px 0 50px
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .stamp {
+                display: none
+            }
+
+            section {
+                padding: 55px 0
+            }
+
+            .section-head {
+                display: block
+            }
+
+            .section-desc {
+                margin-top: 12px
+            }
+
+            .overview {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .overview article {
+                padding: 17px;
+                min-height: 150px
+            }
+
+            .arch {
+                padding: 15px
+            }
+
+            .arch-flow {
+                grid-template-columns: 1fr
+            }
+
+            .arrow {
+                transform: rotate(90deg)
+            }
+
+            .branches {
+                grid-template-columns: 1fr
+            }
+
+            .module {
+                gap: 12px;
+                padding: 21px 0
+            }
+
+            .module h3 {
+                font-size: 19px
+            }
+
+            .steps,
+            .security {
+                grid-template-columns: 1fr
+            }
+
+            .step {
+                min-height: 145px
+            }
+
+            .step:after {
+                display: none !important
+            }
+
+            .stack {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .takeaway {
+                grid-template-columns: 1fr;
+                padding: 24px;
+                gap: 22px
+            }
+
+            .takeaway-aside {
+                border-left: 0;
+                border-top: 1px solid #e5d6b9;
+                padding: 17px 0 0
+            }
+
+            .footer {
+                flex-direction: column
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            *,
+            *:before,
+            *:after {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap nav">
+            <a class="brand" href="#top"><span class="brand-mark">S</span><span>ServiceOps 360</span></a>
+            <nav class="nav-links" aria-label="Project sections"><a href="#overview">Overview</a><a
+                    href="#architecture">Architecture</a><a href="#modules">Modules</a><a
+                    href="#workflow">Workflow</a><a href="#security">Security</a><a href="#technology">Technology</a>
+            </nav>
+            <span class="nav-tag">SERVICENOW · ITSM</span>
+        </div>
+    </header>
+    <main id="top">
+        <div class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="eyebrow">SERVICENOW / IT SERVICE MANAGEMENT</div>
+                    <h1>ServiceOps <span>360</span></h1>
+                    <p class="subtitle">Incident Management &amp; Workflow Automation Platform</p>
+                    <p class="intro">A structured ITSM application built on ServiceNow to manage incident records,
+                        coordinate priority-based support, organize operational tasks, and bring core service operations
+                        together in one workspace.</p>
+                    <div class="chips"><span class="chip">ITSM</span><span class="chip">FLOW DESIGNER</span><span
+                            class="chip">JAVASCRIPT</span><span class="chip">RBAC &amp; ACL</span><span
+                            class="chip">SERVICE OPERATIONS</span></div>
+                </div>
+                <aside class="stamp">
+                    <div class="stamp-top"><span>PROJECT / 001</span><span>SN</span></div>
+                    <div class="stamp-num">360°</div>
+                    <div>
+                        <div class="stamp-rule"></div>
+                        <p class="stamp-caption">A connected view of IT operations</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <section id="overview">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">01 / PROJECT OVERVIEW</div>
+                        <h2>One workspace. Connected operations.</h2>
+                    </div>
+                    <p class="section-desc">ServiceOps 360 focuses on the operational lifecycle around an IT incident:
+                        recording the issue, assigning the right support path, coordinating work, and controlling who
+                        can access application data.</p>
+                </div>
+                <div class="overview">
+                    <article><span class="num">01 — RECORD</span>
+                        <h3>Capture incidents</h3>
+                        <p>Maintain incident records with the information needed to track and manage reported issues.
+                        </p>
+                    </article>
+                    <article><span class="num">02 — PRIORITIZE</span>
+                        <h3>Set support priority</h3>
+                        <p>Use incident priority to guide the intended support and assignment path.</p>
+                    </article>
+                    <article><span class="num">03 — ROUTE</span>
+                        <h3>Coordinate teams</h3>
+                        <p>Connect incident handling with the application's support-team structure.</p>
+                    </article>
+                    <article><span class="num">04 — AUTOMATE</span>
+                        <h3>Run workflows</h3>
+                        <p>Use ServiceNow Flow Designer to support repeatable incident-management processes.</p>
+                    </article>
+                    <article><span class="num">05 — EXECUTE</span>
+                        <h3>Track incident tasks</h3>
+                        <p>Represent operational work through tasks associated with incident management.</p>
+                    </article>
+                    <article><span class="num">06 — PROTECT</span>
+                        <h3>Apply access controls</h3>
+                        <p>Structure access using application roles and record-level access control rules.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">02 / APPLICATION ARCHITECTURE</div>
+                        <h2>How the application is organized</h2>
+                    </div>
+                    <p class="section-desc">The architecture is centered on the ServiceOps Incident record, with
+                        supporting structures for team assignment, incident tasks, automation, and access control.</p>
+                </div>
+                <div class="arch">
+                    <div class="arch-flow">
+                        <div class="node"><b>ServiceOps 360 Workspace</b><small>Central operational entry point</small>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="node"><b>ServiceOps Incident</b><small>Primary incident record</small></div>
+                        <div class="arrow">→</div>
+                        <div class="node"><b>Incident Operations</b><small>Prioritization and handling</small></div>
+                    </div>
+                    <div class="branches">
+                        <div class="branch"><b>Support Team</b>
+                            <p>Team records used to organize support ownership.</p>
+                        </div>
+                        <div class="branch"><b>ServiceOps Incident Task</b>
+                            <p>Operational tasks that support incident work.</p>
+                        </div>
+                        <div class="branch"><b>Automation &amp; Security</b>
+                            <p>Flow Designer, application roles, and ACL rules.</p>
+                        </div>
+                    </div>
+                    <p class="note">Conceptual view of the project's main components and relationships.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="modules">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">03 / CORE MODULES</div>
+                        <h2>What each module is responsible for</h2>
+                    </div>
+                    <p class="section-desc">Focused modules give incident data, team organization, task execution,
+                        automation, and permissions clear responsibilities.</p>
+                </div>
+                <div class="modules">
+                    <article class="module">
+                        <div class="module-no">01</div>
+                        <div>
+                            <h3>ServiceOps Incident Management</h3>
+                            <p>The primary module for recording and managing IT incidents. It provides the central
+                                record around which priority, assignment, support coordination, and incident lifecycle
+                                activities are organized.</p>
+                        </div>
+                        <div class="module-points"><span>Primary custom incident table</span><span>Incident record
+                                lifecycle</span><span>Priority and assignment information</span></div>
+                    </article>
+                    <article class="module">
+                        <div class="module-no">02</div>
+                        <div>
+                            <h3>Priority-Based Routing</h3>
+                            <p>Organizes the support path around incident priority. Dedicated support roles for
+                                different priority levels provide a structured foundation for assigning incidents to the
+                                appropriate support group.</p>
+                        </div>
+                        <div class="module-points"><span>Priority-oriented assignment design</span><span>Dedicated
+                                support role structure</span><span>Consistent incident handling approach</span></div>
+                    </article>
+                    <article class="module">
+                        <div class="module-no">03</div>
+                        <div>
+                            <h3>Support Team Management</h3>
+                            <p>Maintains support-team records used to organize incident ownership and operational
+                                responsibility. Teams provide a clear structure for grouping the functions responsible
+                                for handling incidents.</p>
+                        </div>
+                        <div class="module-points"><span>Support Team custom table</span><span>Team records and active
+                                status</span><span>Support ownership organization</span></div>
+                    </article>
+                    <article class="module">
+                        <div class="module-no">04</div>
+                        <div>
+                            <h3>ServiceOps Incident Automation</h3>
+                            <p>Uses ServiceNow Flow Designer as the workflow automation layer for supported incident
+                                processes. The goal is to make defined operational steps repeatable and reduce manual
+                                coordination.</p>
+                        </div>
+                        <div class="module-points"><span>Flow Designer</span><span>Trigger-based workflow
+                                approach</span><span>Incident process automation</span></div>
+                    </article>
+                    <article class="module">
+                        <div class="module-no">05</div>
+                        <div>
+                            <h3>Incident Task Management</h3>
+                            <p>Provides a task-level view of operational work associated with incident handling. Tasks
+                                can be tracked separately from the main incident record, helping break work into
+                                manageable activities.</p>
+                        </div>
+                        <div class="module-points"><span>ServiceOps Incident Task table</span><span>Task state and
+                                priority</span><span>Operational work tracking</span></div>
+                    </article>
+                    <article class="module">
+                        <div class="module-no">06</div>
+                        <div>
+                            <h3>ServiceOps 360 Workspace</h3>
+                            <p>A dedicated dashboard-style interface that brings the main operational areas together.
+                                Its layout includes incident overview metrics, quick access to core modules, and a
+                                recent-operations area.</p>
+                        </div>
+                        <div class="module-points"><span>Custom ServiceNow UI Page</span><span>Dashboard and
+                                quick-action layout</span><span>Server-side data retrieval design</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">04 / INCIDENT WORKFLOW</div>
+                        <h2>From reported issue to support action</h2>
+                    </div>
+                    <p class="section-desc">A simplified view of the intended incident operations flow. Exact
+                        transitions and automation depend on the configured rules and flows in the instance.</p>
+                </div>
+                <div class="steps">
+                    <article class="step"><span class="step-no">STEP 01</span>
+                        <h3>Incident is recorded</h3>
+                        <p>An issue is captured as a ServiceOps Incident record.</p>
+                    </article>
+                    <article class="step"><span class="step-no">STEP 02</span>
+                        <h3>Priority is evaluated</h3>
+                        <p>The incident priority informs the support path to be followed.</p>
+                    </article>
+                    <article class="step"><span class="step-no">STEP 03</span>
+                        <h3>Support work is organized</h3>
+                        <p>Support teams and incident tasks help coordinate operational handling.</p>
+                    </article>
+                    <article class="step"><span class="step-no">STEP 04</span>
+                        <h3>Workflow supports execution</h3>
+                        <p>Configured Flow Designer automation assists defined process steps.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="security">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">05 / ACCESS &amp; SECURITY</div>
+                        <h2>Role-aware application access</h2>
+                    </div>
+                    <p class="section-desc">Access is organized through ServiceNow roles and ACL rules, separating
+                        application capabilities from permissions to read or modify records.</p>
+                </div>
+                <div class="security">
+                    <article class="security-card">
+                        <div class="kicker">ROLE-BASED ACCESS CONTROL</div>
+                        <h3>Dedicated support roles</h3>
+                        <p>The project defines support roles for different priority and operational responsibilities.
+                            These roles form the basis for controlling access to application modules and support
+                            operations.</p>
+                        <div class="roles"><span class="role">critical_support</span><span
+                                class="role">high_support</span><span class="role">standard_support</span><span
+                                class="role">low_support</span><span class="role">general_support</span></div>
+                    </article>
+                    <article class="security-card">
+                        <div class="kicker">ACCESS CONTROL LISTS</div>
+                        <h3>Record-level protection</h3>
+                        <p>ACLs provide a second layer of control over record operations. The project includes
+                            access-rule work for controlling which users can interact with protected application data.
+                        </p>
+                        <div class="acl">
+                            <div><span>READ</span><span>Record visibility</span></div>
+                            <div><span>WRITE</span><span>Record updates</span></div>
+                            <div><span>CREATE</span><span>Record creation</span></div>
+                            <div><span>DELETE</span><span>Record deletion</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="technology">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">06 / TECHNOLOGY</div>
+                        <h2>Platform and implementation</h2>
+                    </div>
+                    <p class="section-desc">Built with ServiceNow application capabilities and scripting to connect the
+                        data model, automation, access rules, and workspace experience.</p>
+                </div>
+                <div class="stack">
+                    <div class="tech"><b>ServiceNow Platform</b><span>Application foundation</span></div>
+                    <div class="tech"><b>ServiceNow Studio</b><span>Scoped application development</span></div>
+                    <div class="tech"><b>Flow Designer</b><span>Workflow automation</span></div>
+                    <div class="tech"><b>JavaScript</b><span>Client and server scripting</span></div>
+                    <div class="tech"><b>GlideRecord</b><span>Server-side record operations</span></div>
+                    <div class="tech"><b>GlideAjax</b><span>Client-to-server data requests</span></div>
+                    <div class="tech"><b>UI Page</b><span>Custom workspace interface</span></div>
+                    <div class="tech"><b>Roles &amp; ACLs</b><span>Application and data security</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="takeaway">
+                    <div>
+                        <div class="kicker">PROJECT TAKEAWAY</div>
+                        <h2>Bringing ITSM operations into one structured application.</h2>
+                        <p>ServiceOps 360 demonstrates how ServiceNow application development, incident data management,
+                            priority-oriented support organization, workflow automation, and access-control concepts can
+                            work together in a single scoped ITSM project.</p>
+                    </div>
+                    <div class="takeaway-aside"><b>CORE AREAS</b><span>Incident Management</span><span>Priority-Based
+                            Routing</span><span>Workflow Automation</span><span>Support Team
+                            Coordination</span><span>Role &amp; ACL Security</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap footer"><span><b>SERVICEOPS 360</b> · SERVICENOW ITSM PROJECT</span><span>INCIDENT MANAGEMENT /
+                WORKFLOW AUTOMATION</span><span>PROJECT DOCUMENTATION</span></div>
+    </footer>
+</body>
+
+</html>
